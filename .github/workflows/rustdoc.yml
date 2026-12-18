@@ -32,10 +32,16 @@ jobs:
       - name: Build documentation
         run: cargo docs-rs
 
+      - name: Stage documentation
+        run: |
+          host=$(rustc -vV | sed -n 's/^host: //p')
+          cp -r "target/$host/doc" pages
+          printf '<meta http-equiv="refresh" content="0;url=create2/index.html">\n' > pages/index.html
+
       - name: Upload documentation
         uses: actions/upload-pages-artifact@v5
         with:
-          path: target/doc
+          path: pages
 
   deploy:
     needs: build
