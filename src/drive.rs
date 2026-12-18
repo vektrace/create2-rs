@@ -28,7 +28,7 @@ impl<T: Write + Read> Create<T> {
         let [velocity_high, velocity_low] = velocity.to_be_bytes();
         let [radius_high, radius_low] = radius.to_be_bytes();
 
-        self.send(&[
+        self.send_raw(&[
             Opcode::Drive as u8,
             velocity_high,
             velocity_low,
@@ -53,7 +53,7 @@ impl<T: Write + Read> Create<T> {
         let [right_high, right_low] = right_velocity.to_be_bytes();
         let [left_high, left_low] = left_velocity.to_be_bytes();
 
-        self.send(&[
+        self.send_raw(&[
             Opcode::DriveDirect as u8,
             right_high,
             right_low,
@@ -77,7 +77,7 @@ impl<T: Write + Read> Create<T> {
         let [right_high, right_low] = right_pwm.to_be_bytes();
         let [left_high, left_low] = left_pwm.to_be_bytes();
 
-        self.send(&[
+        self.send_raw(&[
             Opcode::DrivePWM as u8,
             right_high,
             right_low,

@@ -11,7 +11,7 @@ impl<T: Write + Read> Create<T> {
     pub fn buttons(&mut self, buttons: &[Button]) -> Result<()> {
         let buttons = buttons.iter().map(|b| b.bit()).sum();
 
-        self.send(&[Opcode::Buttons as u8, buttons])
+        self.send_raw(&[Opcode::Buttons as u8, buttons])
     }
 }
 

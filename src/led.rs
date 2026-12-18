@@ -25,7 +25,7 @@ impl<T: Write + Read> Create<T> {
             | (u8::from(spot) << 1)
             | u8::from(debris);
 
-        self.send(&[Opcode::LEDs as u8, led_bits, power_color, power_intensity])
+        self.send_raw(&[Opcode::LEDs as u8, led_bits, power_color, power_intensity])
     }
 
     /// Controls the state of the scheduling LEDs of the robot.
@@ -49,7 +49,7 @@ impl<T: Write + Read> Create<T> {
             | (u8::from(pm) << 1)
             | u8::from(colon);
 
-        self.send(&[Opcode::SchedulingLEDs as u8, weekday_bits, scheduling_bits])
+        self.send_raw(&[Opcode::SchedulingLEDs as u8, weekday_bits, scheduling_bits])
     }
 
     /// Controls the four 7 segment displays on the robot.
@@ -66,7 +66,7 @@ impl<T: Write + Read> Create<T> {
             buf[index + 1] = digit.bit();
         }
 
-        self.send(&buf)
+        self.send_raw(&buf)
     }
 
     /// Controls the four 7 segment displays on the robot using ASCII characters.
@@ -97,7 +97,7 @@ impl<T: Write + Read> Create<T> {
             buf[index + 1] = *c as u8;
         }
 
-        self.send(&buf)
+        self.send_raw(&buf)
     }
 }
 

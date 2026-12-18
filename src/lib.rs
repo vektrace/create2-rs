@@ -88,7 +88,8 @@ impl<T: Write + Read> Create<T> {
         &mut self.port
     }
 
-    fn send(&mut self, data: &[u8]) -> Result<()> {
+    /// Sends raw data bytes to the port.
+    pub fn send_raw(&mut self, data: &[u8]) -> Result<()> {
         Ok(self.port.write_all(data).and_then(|()| self.port.flush())?)
     }
 
@@ -106,7 +107,7 @@ mod tests {
     fn send() {
         let mut create = Create::new(Cursor::new(Vec::new()));
 
-        create.send(&[1]).expect("Sending should not fail");
+        create.send_raw(&[1]).expect("Sending should not fail");
 
         assert_eq!(create.port().get_ref(), &[1]);
     }

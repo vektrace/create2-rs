@@ -12,6 +12,6 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Changes mode to [`Passive`](crate::OperatingMode::Passive)
     pub fn seek_dock(&mut self) -> Result<()> {
-        self.send(&[Opcode::SeekDock as u8])
+        self.send_raw(&[Opcode::SeekDock as u8])
     }
 }

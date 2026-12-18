@@ -27,7 +27,7 @@ impl<T: Write + Read> Create<T> {
 
         buf.extend(notes.iter().flat_map(|note| [note.number, note.duration.0]));
 
-        self.send(&buf)
+        self.send_raw(&buf)
     }
 
     /// Selects a song to play from the songs added to the robot via the [Song](Self::song) command.
@@ -36,7 +36,7 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Available in modes: [`Safe`](crate::OperatingMode::Safe), [`Full`](crate::OperatingMode::Full)
     pub fn play(&mut self, bank: SongBank) -> Result<()> {
-        self.send(&[Opcode::Play as u8, bank as u8])
+        self.send_raw(&[Opcode::Play as u8, bank as u8])
     }
 }
 

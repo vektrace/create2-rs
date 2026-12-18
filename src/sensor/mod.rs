@@ -52,7 +52,7 @@ impl<T: Write + Read> Create<T> {
         data_bytes: usize,
         decode: impl Fn(&[u8]) -> Result<R>,
     ) -> Result<R> {
-        self.send(request)?;
+        self.send_raw(request)?;
         self.last_sensor_request = Some(time::Instant::now());
 
         let mut response = vec![0; data_bytes];
@@ -62,7 +62,10 @@ impl<T: Write + Read> Create<T> {
     }
 
     fn recover(&mut self) -> bool {
-        if self.send(&[Opcode::PauseResumeStream as u8, 0]).is_err() {
+        if self
+            .send_raw(&[Opcode::PauseResumeStream as u8, 0])
+            .is_err()
+        {
             return false;
         }
 
@@ -152,7 +155,7 @@ impl<T: Write + Read> Create<T> {
             request.push(sensor.packet as u8);
         }
 
-        self.send(&request)?;
+        self.send_raw(&request)?;
 
         Ok(SensorStream::new(self.port_mut(), sensors.to_vec()))
     }
@@ -165,7 +168,7 @@ impl<T: Write + Read> Create<T> {
     /// If pause is true, the stream gets stopped without clearing the list of requested packets. If
     /// pause is false, the stream starts using the list of packets last requested.
     pub fn pause_stream(&mut self, pause: bool) -> Result<()> {
-        self.send(&[Opcode::PauseResumeStream as u8, u8::from(!pause)])
+        self.send_raw(&[Opcode::PauseResumeStream as u8, u8::from(!pause)])
     }
 }
 

@@ -14,7 +14,7 @@ impl<T: Write + Read> Create<T> {
     /// Available in modes: [`Passive`](crate::OperatingMode::Passive), [`Safe`](crate::OperatingMode::Safe),
     /// [`Full`](crate::OperatingMode::Full)
     pub fn set_baud(&mut self, baud: BaudRate) -> Result<()> {
-        self.send(&[Opcode::Baud as u8, baud as u8])
+        self.send_raw(&[Opcode::Baud as u8, baud as u8])
     }
 }
 

@@ -19,7 +19,7 @@ impl<T: Write + Read> Create<T> {
             buf[2 + index * 2 + 1] = wt.time.minute();
         }
 
-        self.send(&buf)
+        self.send_raw(&buf)
     }
 
     /// Sets the robots clock.
@@ -29,7 +29,7 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Note that if the robot's schedule or clock button is pressed, the command will be ignored.
     pub fn set_daytime(&mut self, day: Day, time: Time) -> Result<()> {
-        self.send(&[
+        self.send_raw(&[
             Opcode::SetDayTime as u8,
             day as u8,
             time.hour(),

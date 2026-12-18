@@ -22,7 +22,7 @@ impl<T: Write + Read> Create<T> {
             | (u8::from(vacuum) << 1)
             | u8::from(side_brush);
 
-        self.send(&[Opcode::Motors as u8, motors])
+        self.send_raw(&[Opcode::Motors as u8, motors])
     }
 
     /// Controls the speed of the robot's vacuum, main and side brush independently.
@@ -45,7 +45,7 @@ impl<T: Write + Read> Create<T> {
             return Err(Error::InvalidPWM);
         }
 
-        self.send(&[
+        self.send_raw(&[
             Opcode::PWMMotors as u8,
             main_brush as u8,
             side_brush as u8,

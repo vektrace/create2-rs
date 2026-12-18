@@ -10,7 +10,7 @@ impl<T: Write + Read> Create<T> {
     /// Changes mode to [`Passive`](OperatingMode::Passive). Robot beeps once to acknowledge it is starting from
     /// [`Off`](OperatingMode::Off) mode.
     pub fn start(&mut self) -> Result<()> {
-        self.send(&[Opcode::Start as u8])
+        self.send_raw(&[Opcode::Start as u8])
     }
 
     /// Resets the robot, as if the battery was removed and reinserted.
@@ -19,7 +19,7 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Changes mode to [`Off`](OperatingMode::Off). You will have to call [`start`](Self::start()) again.
     pub fn reset(&mut self) -> Result<()> {
-        self.send(&[Opcode::Reset as u8])
+        self.send_raw(&[Opcode::Reset as u8])
     }
 
     /// Stops the OI. Streams will be stopped and the robot will stop responding to commands.
@@ -32,7 +32,7 @@ impl<T: Write + Read> Create<T> {
     /// Changes mode to [`Off`](OperatingMode::Off). Robot plays a song to acknowledge it is exiting the
     /// OI.
     pub fn stop(&mut self) -> Result<()> {
-        self.send(&[Opcode::Stop as u8])
+        self.send_raw(&[Opcode::Stop as u8])
     }
 
     /// Set the operating mode of the Create 2.
@@ -48,7 +48,7 @@ impl<T: Write + Read> Create<T> {
             OperatingMode::Safe => Opcode::Safe,
             OperatingMode::Full => Opcode::Full,
         };
-        self.send(&[opcode as u8])
+        self.send_raw(&[opcode as u8])
     }
 
     /// Powers down the robot.
@@ -58,7 +58,7 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Changes mode to [`Passive`](OperatingMode::Passive).
     pub fn power_down(&mut self) -> Result<()> {
-        self.send(&[Opcode::Power as u8])
+        self.send_raw(&[Opcode::Power as u8])
     }
 }
 
