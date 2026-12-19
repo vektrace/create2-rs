@@ -60,7 +60,7 @@ use std::{
     time,
 };
 
-/// iRobot Create 2 interface
+/// iRobot Create 2 interface.
 ///
 /// Commands can be sent in any operating mode. A command may be ignored by the robot if the current
 /// operating mode does not support it. See the respective command documentation for details on
