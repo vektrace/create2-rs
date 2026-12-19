@@ -54,7 +54,8 @@ impl<T: Write + Read> Create<T> {
     }
 }
 
-/// The direction the robot's main brush spins in
+/// The direction the robot's main brush spins in.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum MainBrushDirection {
@@ -62,7 +63,8 @@ pub enum MainBrushDirection {
     Outward = 1,
 }
 
-/// The direction the robot's side brush spins in
+/// The direction the robot's side brush spins in.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum SideBrushDirection {

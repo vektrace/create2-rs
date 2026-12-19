@@ -1,7 +1,10 @@
+//! Infrared character sensor packets.
+
 use super::{Error, Result, SensorPacket, SensorResponse};
 
 u8_enum!(
-    /// Roomba 600 Auto-on Virtual Wall Beam set
+    /// Roomba 600 Auto-on Virtual Wall Beam set.
+    #[allow(missing_docs)]
     BeamSet {
         Fence = 0b00,
         ForceField = 0b01,
@@ -10,23 +13,26 @@ u8_enum!(
     }
 );
 
-/// Roomba 600 Auto-on Virtual Wall ID
+/// Roomba 600 Auto-on Virtual Wall ID.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum VirtualWallId {
     Assigned(u8),
     Unbound,
 }
 
-/// Roomba 600 Auto-on Virtual Wall Infrared Character
+/// Roomba 600 Auto-on Virtual Wall Infrared Character.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct AutoOnVirtualWall {
     pub id: VirtualWallId,
     pub beam_set: BeamSet,
 }
 
-/// Infrared Characters sent by iRobot devices
+/// Infrared Characters sent by iRobot devices.
 ///
 /// Note that reserved characters are excluded.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(u8)]
 pub enum InfraredCharacter {
@@ -135,7 +141,7 @@ impl TryFrom<u8> for InfraredCharacter {
     }
 }
 
-/// The IR character currently being received by the robot's omnidirectional receiver
+/// The IR character currently being received by the robot's omnidirectional receiver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct InfraredCharacterOmni(pub InfraredCharacter);
 
@@ -154,7 +160,7 @@ impl SensorResponse for InfraredCharacterOmni {
     }
 }
 
-/// The IR character currently being received by the robot's left receiver
+/// The IR character currently being received by the robot's left receiver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct InfraredCharacterLeft(pub InfraredCharacter);
 
@@ -173,7 +179,7 @@ impl SensorResponse for InfraredCharacterLeft {
     }
 }
 
-/// The IR character currently being received by the robot's right receiver
+/// The IR character currently being received by the robot's right receiver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct InfraredCharacterRight(pub InfraredCharacter);
 

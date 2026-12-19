@@ -1,3 +1,5 @@
+//! Decoded sensor data types.
+
 macro_rules! sensor {
     (
         $(#[$attr:meta])*
@@ -114,7 +116,8 @@ use super::{Error, SensorPacket, SensorResponse};
 use crate::{OperatingMode, Result};
 
 sensor!(
-    /// The state of the bumper and wheel drop sensors
+    /// The state of the bumper and wheel drop sensors.
+    #[allow(missing_docs)]
     BumpsAndWheelDrops,
     BumpsAndWheelDrops {
         wheel_drop_left: 3,
@@ -125,21 +128,22 @@ sensor!(
 );
 
 sensor!(
-    /// The state of the wall sensor
+    /// The state of the wall sensor.
     Wall,
     Wall
 );
 
 sensor!(
-    /// The state of the virtual wall detector
+    /// The state of the virtual wall detector.
     VirtualWall,
     VirtualWall
 );
 
 sensor!(
-    /// The state of the four wheel overcurrent sensors
+    /// The state of the four wheel overcurrent sensors.
     ///
-    /// There is no overcurrent sensor for the vacuum
+    /// There is no overcurrent sensor for the vacuum.
+    #[allow(missing_docs)]
     WheelOvercurrents,
     WheelOvercurrents {
         left_wheel: 4,
@@ -150,16 +154,17 @@ sensor!(
 );
 
 sensor!(
-    /// The level of the dirt detect sensor
+    /// The level of the dirt detect sensor.
     DirtDetect,
     DirtDetect,
     u8
 );
 
 sensor!(
-    /// The state of the buttons
+    /// The state of the buttons.
     ///
     /// Buttons which don't exist on some models will always return false on those models.
+    #[allow(missing_docs)]
     Buttons,
     Buttons {
         clock: 7,
@@ -174,7 +179,7 @@ sensor!(
 );
 
 sensor!(
-    /// The distance the robot has travelled in millimeters since it was last requested
+    /// The distance the robot has travelled in millimeters since it was last requested.
     ///
     /// This is the same as the sum of distance travelled by both wheels divided by two.
     ///
@@ -185,7 +190,7 @@ sensor!(
 );
 
 sensor!(
-    /// The angle in degrees the robot has turned since it was last requested
+    /// The angle in degrees the robot has turned since it was last requested.
     ///
     /// Counter-clockwise angles are positive, clockwise angles are negative.
     ///
@@ -196,14 +201,15 @@ sensor!(
 );
 
 sensor!(
-    /// The strength of the wall signal
+    /// The strength of the wall signal.
     WallSignal,
     WallSignal,
     u16
 );
 
 sensor!(
-    /// The robot's connection to the Home Base and Internal Charger
+    /// The robot's connection to the Home Base and Internal Charger.
+    #[allow(missing_docs)]
     ChargingSourcesAvailable,
     ChargingSourcesAvailable {
         home_base: 1,
@@ -231,28 +237,28 @@ impl SensorResponse for OperatingMode {
 }
 
 sensor!(
-    /// The number of data stream packets
+    /// The number of data stream packets.
     NumberOfStreamPackets,
     NumberOfStreamPackets,
     u8
 );
 
 sensor!(
-    /// The cumulative number of raw left encoder counts
+    /// The cumulative number of raw left encoder counts.
     LeftEncoderCounts,
     LeftEncoderCounts,
     u16
 );
 
 sensor!(
-    /// The cumulative number of raw right encoder counts
+    /// The cumulative number of raw right encoder counts.
     RightEncoderCounts,
     RightEncoderCounts,
     u16
 );
 
 sensor!(
-    /// Whether the robot is making forward progress or not
+    /// Whether the robot is making forward progress or not.
     ///
     /// Only true if the robot is driving forward, false when the robot is turning, driving backward
     /// or not driving at all.

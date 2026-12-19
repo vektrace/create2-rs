@@ -38,7 +38,7 @@ impl<T: Write + Read> Create<T> {
     }
 }
 
-/// A weekly schedule
+/// A weekly schedule.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Schedule {
     slots: [Option<Time>; 7],
@@ -112,9 +112,9 @@ impl FromIterator<WeeklyTime> for Schedule {
     }
 }
 
-/// Iterator over the days a [`Schedule`] has a time for in week order
+/// Iterator over the days a [`Schedule`] has a time for in week order.
 ///
-/// Constructed by [`Schedule::iter`]
+/// Constructed by [`Schedule::iter`].
 pub struct ScheduleIter<'a> {
     schedule: &'a Schedule,
     index: usize,
@@ -140,7 +140,8 @@ impl Iterator for ScheduleIter<'_> {
     }
 }
 
-/// A day and the time cleaning should start on it
+/// A day and the time cleaning should start on it.
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct WeeklyTime {
     pub day: Day,
@@ -148,7 +149,8 @@ pub struct WeeklyTime {
 }
 
 u8_enum!(
-    /// A day of the week
+    /// A day of the week.
+    #[allow(missing_docs)]
     #[derive(PartialOrd, Ord)]
     Day {
         Sunday = 0,
@@ -167,7 +169,7 @@ impl Day {
     }
 }
 
-/// Time in 24-hour format
+/// Time in 24-hour format.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Time {
     hour: u8,

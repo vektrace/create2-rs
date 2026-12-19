@@ -1,3 +1,5 @@
+//! Sensor packet groups. Groups return multiple packets in a single request.
+
 use super::{
     Angle, BumpsAndWheelDrops, Buttons, ChargingSourcesAvailable, DirtDetect, Distance, Error,
     LeftEncoderCounts, NumberOfStreamPackets, Result, RightEncoderCounts, SensorPacket,
@@ -79,6 +81,7 @@ impl<const N: usize> Unused<N> {
 
 sensor_group!(
     /// Contains packets 7 - 26
+    #[allow(missing_docs)]
     BasicSensors,
     BasicSensors {
         pub bumps_and_wheel_drops: BumpsAndWheelDrops,
@@ -106,6 +109,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 7 - 16
+    #[allow(missing_docs)]
     ObstacleDetection,
     ObstacleDetection {
         pub bumps_and_wheel_drops: BumpsAndWheelDrops,
@@ -123,6 +127,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 17 - 20
+    #[allow(missing_docs)]
     InfraredAndMotion,
     InfraredAndMotion {
         pub infrared_character_omni: InfraredCharacterOmni,
@@ -134,6 +139,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 21 - 26
+    #[allow(missing_docs)]
     Battery,
     Battery {
         pub charging_state: ChargingState,
@@ -147,6 +153,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 27 - 34
+    #[allow(missing_docs)]
     EnvironmentalSignals,
     EnvironmentalSignals {
         pub wall_signal: WallSignal,
@@ -161,6 +168,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 35 - 42
+    #[allow(missing_docs)]
     RobotConfiguration,
     RobotConfiguration {
         pub mode: OperatingMode,
@@ -176,6 +184,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 7 - 42
+    #[allow(missing_docs)]
     CoreSensors,
     CoreSensors {
         pub bumps_and_wheel_drops: BumpsAndWheelDrops,
@@ -217,8 +226,9 @@ sensor_group!(
 );
 
 sensor_group!(
-/// Contains all packets
-AllSensors,
+    /// Contains all packets
+    #[allow(missing_docs)]
+    AllSensors,
     AllSensors {
         pub bumps_and_wheel_drops: BumpsAndWheelDrops,
         pub wall: Wall,
@@ -276,6 +286,7 @@ AllSensors,
 
 sensor_group!(
     /// Contains packets 43 - 58
+    #[allow(missing_docs)]
     OdometryAndLightBumper,
     OdometryAndLightBumper {
         pub left_encoder_counts: LeftEncoderCounts,
@@ -299,6 +310,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 46 - 51
+    #[allow(missing_docs)]
     LightBumperSignals,
     LightBumperSignals {
         pub left_signal: LightBumpLeftSignal,
@@ -312,6 +324,7 @@ sensor_group!(
 
 sensor_group!(
     /// Contains packets 54 - 58
+    #[allow(missing_docs)]
     MotorDiagnostics,
     MotorDiagnostics {
         pub left_motor_current: LeftMotorCurrent,

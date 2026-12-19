@@ -1,3 +1,5 @@
+//! Reading the robot's sensor data on request or streamed.
+
 pub mod data;
 
 use crate::{Create, Error, Opcode, Result};
@@ -183,7 +185,8 @@ fn drain_port<T: Read>(port: &mut T) {
 }
 
 u8_enum!(
-    /// iRobot Create 2 Sensor Packages according to the [Create 2 Open Interface Spec](https://cdn-shop.adafruit.com/datasheets/create_2_Open_Interface_Spec.pdf)
+    /// iRobot Create 2 Sensor Packages according to the [Create 2 Open Interface Spec](https://cdn-shop.adafruit.com/datasheets/create_2_Open_Interface_Spec.pdf).
+    #[allow(missing_docs)]
     SensorPacket {
         /// Contains packets: 7 - 26
         BasicSensors = 0,
@@ -261,7 +264,7 @@ u8_enum!(
     }
 );
 
-/// A request for a specific sensor packet
+/// A request for a specific sensor packet.
 #[derive(Debug, Clone)]
 pub struct SensorRequest {
     packet: SensorPacket,
@@ -294,14 +297,27 @@ impl SensorRequest {
     }
 }
 
+/// The response to a sensor packet.
+///
+/// All types in [`data`] implement this.
 pub trait SensorResponse: Sized {
+    /// The sensor packet this type is the response for.
     const PACKET: SensorPacket;
+    /// The amount of data bytes the robot sends for [`PACKET`](Self::PACKET).
+    ///
+    /// This is used to size sensor requests and split stream frames so it must match
+    /// exactly what the robot actually sends for the packet.
     const DATA_BYTES: usize;
 
+    /// Decodes the response for [`PACKET`](Self::PACKET) from exactly [`DATA_BYTES`](Self::DATA_BYTES) bytes.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`Error::InvalidSensorData`] if the bytes cannot be decoded to a valid value.
     fn decode(data: &[u8]) -> Result<Self>;
 }
 
-/// A stream of sensor data
+/// A stream of sensor data.
 ///
 /// Should block while waiting for sensor data, however, it might return
 /// a [`ErrorKind::WouldBlock`](std::io::ErrorKind::WouldBlock) error.

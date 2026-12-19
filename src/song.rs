@@ -40,7 +40,7 @@ impl<T: Write + Read> Create<T> {
     }
 }
 
-/// A supported musical note
+/// A supported musical note.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Note {
     number: u8,
@@ -121,7 +121,7 @@ impl Note {
     }
 }
 
-/// A musical note's duration in units of 1/64th of a second
+/// A musical note's duration in units of 1/64th of a second.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Duration(u8);
 
@@ -145,7 +145,8 @@ impl Duration {
     }
 }
 
-/// The pitch of a musical note (C through B) including sharp variants and a rest note (silent)
+/// The pitch of a musical note (C through B) including sharp variants and a rest note (silent).
+#[allow(missing_docs)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum NoteName {
     C,

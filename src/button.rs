@@ -16,7 +16,8 @@ impl<T: Write + Read> Create<T> {
 }
 
 u8_enum!(
-    /// A button on the robot
+    /// A button on the robot.
+    #[allow(missing_docs)]
     Button {
         Clean = 0,
         Spot = 1,

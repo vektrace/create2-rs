@@ -87,7 +87,7 @@ impl<T: Write + Read> Create<T> {
     }
 }
 
-/// Turn radius for [`Create::drive`]
+/// Turn radius for [`Create::drive`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Radius {
     /// Radius in mm measured from the center of the turning circle to the robot's center. Positive
