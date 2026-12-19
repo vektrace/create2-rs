@@ -165,16 +165,17 @@ pub enum NoteName {
     Rest,
 }
 
-/// A song in the robot's song bank
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[repr(u8)]
-pub enum SongBank {
-    Song1 = 0,
-    Song2 = 1,
-    Song3 = 2,
-    Song4 = 3,
-    Song5 = 4,
-}
+u8_enum!(
+    /// A song in the robot's song bank.
+    #[allow(missing_docs)]
+    SongBank {
+        Song1 = 0,
+        Song2 = 1,
+        Song3 = 2,
+        Song4 = 3,
+        Song5 = 4,
+    }
+);
 
 #[cfg(test)]
 mod tests {

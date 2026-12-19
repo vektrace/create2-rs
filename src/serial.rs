@@ -18,21 +18,42 @@ impl<T: Write + Read> Create<T> {
     }
 }
 
-/// OI baud rates
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[repr(u8)]
-pub enum BaudRate {
-    B300 = 0,
-    B600 = 1,
-    B1200 = 2,
-    B2400 = 3,
-    B4800 = 4,
-    B9600 = 5,
-    B14400 = 6,
-    B19200 = 7,
-    B28800 = 8,
-    B38400 = 9,
-    B57600 = 10,
-    /// Default
-    B115200 = 11,
+u8_enum!(
+    /// OI baud rates.
+    #[allow(missing_docs)]
+    BaudRate {
+        B300 = 0,
+        B600 = 1,
+        B1200 = 2,
+        B2400 = 3,
+        B4800 = 4,
+        B9600 = 5,
+        B14400 = 6,
+        B19200 = 7,
+        B28800 = 8,
+        B38400 = 9,
+        B57600 = 10,
+        /// Default
+        B115200 = 11,
+    }
+);
+
+impl BaudRate {
+    /// Get the amount of bits per second for this baud rate.
+    pub const fn bps(&self) -> u32 {
+        match self {
+            BaudRate::B300 => 300,
+            BaudRate::B600 => 600,
+            BaudRate::B1200 => 1200,
+            BaudRate::B2400 => 2400,
+            BaudRate::B4800 => 4800,
+            BaudRate::B9600 => 9600,
+            BaudRate::B14400 => 14400,
+            BaudRate::B19200 => 19200,
+            BaudRate::B28800 => 28800,
+            BaudRate::B38400 => 38400,
+            BaudRate::B57600 => 57600,
+            BaudRate::B115200 => 115200,
+        }
+    }
 }
