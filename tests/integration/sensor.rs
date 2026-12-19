@@ -216,12 +216,12 @@ fn get_sensors() {
         ])
         .unwrap();
 
-    let bumper_data = data[0].downcast_ref::<BumpsAndWheelDrops>().unwrap();
-    let virtual_wall_data = data[1].downcast_ref::<VirtualWall>().unwrap();
+    let bumper_data: BumpsAndWheelDrops = data[0].try_into().unwrap();
+    let virtual_wall_data: VirtualWall = data[1].try_into().unwrap();
 
     assert_eq!(create.port().to_robot, &[Opcode::QueryList as u8, 2, 7, 13]);
     assert_eq!(
-        *bumper_data,
+        bumper_data,
         BumpsAndWheelDrops {
             wheel_drop_left: true,
             wheel_drop_right: false,
@@ -229,7 +229,7 @@ fn get_sensors() {
             bump_right: false
         }
     );
-    assert_eq!(*virtual_wall_data, VirtualWall(true));
+    assert_eq!(virtual_wall_data, VirtualWall(true));
 }
 
 #[test]
@@ -254,18 +254,18 @@ fn stream() {
 
     let data = stream.next().unwrap().unwrap();
 
-    let (_, bumper_data) = data
+    let bumper_data = data
         .iter()
-        .find(|(p, _)| *p == SensorPacket::BumpsAndWheelDrops)
+        .find(|d| d.packet() == SensorPacket::BumpsAndWheelDrops)
         .unwrap();
-    let bumper_data = bumper_data.downcast_ref::<BumpsAndWheelDrops>().unwrap();
+    let bumper_data: BumpsAndWheelDrops = (*bumper_data).try_into().unwrap();
 
-    let (_, virtual_wall_data) = data
+    let virtual_wall_data = data
         .iter()
-        .find(|(p, _)| *p == SensorPacket::VirtualWall)
+        .find(|d| d.packet() == SensorPacket::VirtualWall)
         .unwrap();
 
-    let virtual_wall_data = virtual_wall_data.downcast_ref::<VirtualWall>().unwrap();
+    let virtual_wall_data: VirtualWall = (*virtual_wall_data).try_into().unwrap();
 
     assert!(if let Some(Err(err)) = stream.next()
         && let Error::Io(io_err) = err
@@ -291,7 +291,7 @@ fn stream() {
         ]
     );
     assert_eq!(
-        *bumper_data,
+        bumper_data,
         BumpsAndWheelDrops {
             wheel_drop_left: true,
             wheel_drop_right: false,
@@ -299,7 +299,7 @@ fn stream() {
             bump_right: false
         }
     );
-    assert_eq!(*virtual_wall_data, VirtualWall(true));
+    assert_eq!(virtual_wall_data, VirtualWall(true));
 }
 
 #[test]
@@ -377,7 +377,7 @@ fn stream_resyncs() {
         ));
 
         let data = stream.next().unwrap().unwrap();
-        let bumps = data[0].1.downcast_ref::<BumpsAndWheelDrops>().unwrap();
+        let bumps: BumpsAndWheelDrops = data[0].try_into().unwrap();
         assert!(bumps.wheel_drop_left && bumps.bump_left);
 
         // idle
@@ -386,7 +386,7 @@ fn stream_resyncs() {
         // heals with later frame
         feeder.send(&frame(4));
         let data = stream.next().unwrap().unwrap();
-        let bumps = data[0].1.downcast_ref::<BumpsAndWheelDrops>().unwrap();
+        let bumps: BumpsAndWheelDrops = data[0].try_into().unwrap();
         assert!(bumps.wheel_drop_right && !bumps.bump_left);
     }
 }

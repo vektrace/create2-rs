@@ -160,6 +160,8 @@ impl SensorResponse for InfraredCharacterOmni {
     }
 }
 
+impl crate::sensor::private::Sealed for InfraredCharacterOmni {}
+
 /// The IR character currently being received by the robot's left receiver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct InfraredCharacterLeft(pub InfraredCharacter);
@@ -179,6 +181,8 @@ impl SensorResponse for InfraredCharacterLeft {
     }
 }
 
+impl crate::sensor::private::Sealed for InfraredCharacterLeft {}
+
 /// The IR character currently being received by the robot's right receiver.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct InfraredCharacterRight(pub InfraredCharacter);
@@ -197,3 +201,5 @@ impl SensorResponse for InfraredCharacterRight {
         ))
     }
 }
+
+impl crate::sensor::private::Sealed for InfraredCharacterRight {}

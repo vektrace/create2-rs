@@ -21,6 +21,8 @@ macro_rules! sensor {
                 Ok($name((data[0] & 1) != 0))
             }
         }
+
+        impl crate::sensor::private::Sealed for $name {}
     };
 
     (
@@ -39,6 +41,8 @@ macro_rules! sensor {
                 Ok($name(<$ty>::from_be_bytes(data.try_into().map_err(|_| Error::InvalidSensorData)?)))
             }
         }
+
+        impl crate::sensor::private::Sealed for $name {}
     };
 
     (
@@ -72,6 +76,8 @@ macro_rules! sensor {
                 })
             }
         }
+
+        impl crate::sensor::private::Sealed for $name {}
     };
 
     (
@@ -100,6 +106,52 @@ macro_rules! sensor {
                 Self::try_from(data[0]).map_err(|_| Error::InvalidSensorData)
             }
         }
+
+        impl crate::sensor::private::Sealed for $name {}
+    };
+}
+
+macro_rules! sensor_data {
+    {
+        $($name:ident),+ $(,)?
+    } => {
+        /// A decoded response for any sensor packet.
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+        #[non_exhaustive]
+        pub enum SensorData {
+            $(
+                #[doc = concat!("See [`", stringify!($name), "`].")]
+                $name($name),
+            )*
+        }
+
+        impl SensorData {
+            /// Get the corresponding sensor packet.
+            pub fn packet(&self) -> SensorPacket {
+                match self {
+                    $(SensorData::$name(_) => <$name>::PACKET,)*
+                }
+            }
+        }
+
+        $(
+            impl From<$name> for SensorData {
+                fn from(value: $name) -> Self {
+                    Self::$name(value)
+                }
+            }
+
+            impl TryFrom<SensorData> for $name {
+                type Error = SensorData;
+
+                fn try_from(value: SensorData) -> std::result::Result<Self, Self::Error> {
+                    match value {
+                        SensorData::$name(value) => Ok(value),
+                        other => Err(other),
+                    }
+                }
+            }
+        )*
     };
 }
 
@@ -111,6 +163,15 @@ pub mod light_bumper;
 pub mod motor_current;
 pub mod requested;
 pub mod song;
+
+use battery::*;
+use cliff::*;
+use group::*;
+use infrared_character::*;
+use light_bumper::*;
+use motor_current::*;
+use requested::*;
+use song::*;
 
 use super::{Error, SensorPacket, SensorResponse};
 use crate::{OperatingMode, Result};
@@ -236,6 +297,8 @@ impl SensorResponse for OperatingMode {
     }
 }
 
+impl super::private::Sealed for OperatingMode {}
+
 sensor!(
     /// The number of data stream packets.
     NumberOfStreamPackets,
@@ -265,3 +328,66 @@ sensor!(
     Stasis,
     Stasis
 );
+
+sensor_data! {
+    BumpsAndWheelDrops,
+    Wall,
+    CliffLeft,
+    CliffFrontLeft,
+    CliffFrontRight,
+    CliffRight,
+    VirtualWall,
+    WheelOvercurrents,
+    DirtDetect,
+    InfraredCharacterOmni,
+    Buttons,
+    Distance,
+    Angle,
+    ChargingState,
+    Voltage,
+    Current,
+    Temperature,
+    BatteryCharge,
+    BatteryCapacity,
+    WallSignal,
+    CliffLeftSignal,
+    CliffFrontLeftSignal,
+    CliffFrontRightSignal,
+    CliffRightSignal,
+    ChargingSourcesAvailable,
+    OperatingMode,
+    SongNumber,
+    SongPlaying,
+    NumberOfStreamPackets,
+    RequestedVelocity,
+    RequestedRadius,
+    RequestedRightVelocity,
+    RequestedLeftVelocity,
+    LeftEncoderCounts,
+    RightEncoderCounts,
+    LightBumper,
+    LightBumpLeftSignal,
+    LightBumpFrontLeftSignal,
+    LightBumpCenterLeftSignal,
+    LightBumpCenterRightSignal,
+    LightBumpFrontRightSignal,
+    LightBumpRightSignal,
+    InfraredCharacterLeft,
+    InfraredCharacterRight,
+    LeftMotorCurrent,
+    RightMotorCurrent,
+    MainBrushMotorCurrent,
+    SideBrushMotorCurrent,
+    Stasis,
+    BasicSensors,
+    ObstacleDetection,
+    InfraredAndMotion,
+    Battery,
+    EnvironmentalSignals,
+    RobotConfiguration,
+    CoreSensors,
+    AllSensors,
+    OdometryAndLightBumper,
+    LightBumperSignals,
+    MotorDiagnostics,
+}

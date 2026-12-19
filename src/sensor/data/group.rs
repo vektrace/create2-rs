@@ -61,6 +61,8 @@ macro_rules! sensor_group {
                 })
             }
         }
+
+        impl crate::sensor::private::Sealed for $name {}
     };
 }
 

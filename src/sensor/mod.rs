@@ -3,6 +3,7 @@
 pub mod data;
 
 use crate::{Create, Error, Opcode, Result};
+use data::SensorData;
 use std::{
     io::{Read, Write},
     time,
@@ -101,10 +102,34 @@ impl<T: Write + Read> Create<T> {
     ///
     /// Available in modes: [`Passive`](crate::OperatingMode::Passive),
     /// [`Safe`](crate::OperatingMode::Safe), [`Full`](crate::OperatingMode::Full)
-    pub fn get_sensors(
-        &mut self,
-        sensors: &[SensorRequest],
-    ) -> Result<Vec<Box<dyn std::any::Any>>> {
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// # use create2::{Create, Result};
+    /// # use create2::sensor::{
+    /// #     SensorRequest,
+    /// #     data::{SensorData, battery::{Current, Voltage}},
+    /// # };
+    /// # use std::io::Cursor;
+    /// # fn main() -> Result<()> {
+    /// # let mut create = Create::new(Cursor::new(Vec::new()));
+    /// let data = create.get_sensors(&[
+    ///     SensorRequest::of::<Voltage>(),
+    ///     SensorRequest::of::<Current>(),
+    /// ])?;
+    ///
+    /// for sensor in data {
+    ///     match sensor {
+    ///         SensorData::Voltage(voltage) => println!("{} mV", voltage.0),
+    ///         SensorData::Current(current) => println!("{} mA", current.0),
+    ///         other => println!("unrequested: {other:?}"),
+    ///     }
+    /// }
+    /// # Ok(())
+    /// # }
+    /// ```
+    pub fn get_sensors(&mut self, sensors: &[SensorRequest]) -> Result<Vec<SensorData>> {
         let mut request = vec![
             Opcode::QueryList as u8,
             u8::try_from(sensors.len()).map_err(|_| Error::TooManySensorsRequested {
@@ -269,7 +294,7 @@ u8_enum!(
 pub struct SensorRequest {
     packet: SensorPacket,
     data_bytes: usize,
-    decode: fn(&[u8]) -> Result<Box<dyn std::any::Any>>,
+    decode: fn(&[u8]) -> Result<SensorData>,
 }
 
 impl SensorRequest {
@@ -282,11 +307,11 @@ impl SensorRequest {
     /// let request = SensorRequest::of::<BumpsAndWheelDrops>();
     /// ```
     #[must_use]
-    pub fn of<T: SensorResponse + 'static>() -> Self {
+    pub fn of<T: SensorResponse>() -> Self {
         Self {
             packet: T::PACKET,
             data_bytes: T::DATA_BYTES,
-            decode: |data| Ok(Box::new(T::decode(data)?)),
+            decode: |data| Ok(T::decode(data)?.into()),
         }
     }
 
@@ -297,10 +322,16 @@ impl SensorRequest {
     }
 }
 
+pub(crate) mod private {
+    pub trait Sealed {}
+}
+
 /// The response to a sensor packet.
 ///
 /// All types in [`data`] implement this.
-pub trait SensorResponse: Sized {
+///
+/// The trait is sealed and cannot be implemented for types outside of `create2-rs`.
+pub trait SensorResponse: private::Sealed + Into<SensorData> + Sized {
     /// The sensor packet this type is the response for.
     const PACKET: SensorPacket;
     /// The amount of data bytes the robot sends for [`PACKET`](Self::PACKET).
@@ -373,7 +404,7 @@ impl<T: Write + Read> SensorStream<'_, T> {
 }
 
 impl<T: Write + Read> Iterator for SensorStream<'_, T> {
-    type Item = Result<Vec<(SensorPacket, Box<dyn std::any::Any>)>>;
+    type Item = Result<Vec<SensorData>>;
 
     fn next(&mut self) -> Option<Self::Item> {
         if self.done {
@@ -465,7 +496,7 @@ impl<T: Write + Read> Iterator for SensorStream<'_, T> {
 
             let end = offset + sensor.data_bytes;
             match (sensor.decode)(&data[offset..end]) {
-                Ok(v) => results.push((id, v)),
+                Ok(v) => results.push(v),
                 Err(e) => {
                     self.done = true;
                     return Some(Err(e));
