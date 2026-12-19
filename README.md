@@ -1,5 +1,18 @@
 # create2
 
+[![crates.io Version]][crates.io] [![Documentation]][docsrs] [![Build Status]][actions] [![MSRV]][Rust 1.88] [![License]][license]
+
+[crates.io Version]: https://img.shields.io/crates/v/create2-rs.svg
+[crates.io]: https://crates.io/crates/create2-rs
+[Documentation]: https://img.shields.io/docsrs/create2-rs/latest
+[docsrs]: https://docs.rs/create2-rs
+[Build Status]: https://img.shields.io/github/actions/workflow/status/vektrace/create2-rs/ci.yml?branch=main&logo=github
+[actions]: https://github.com/vektrace/create2-rs/actions
+[MSRV]: https://img.shields.io/crates/msrv/create2-rs.svg?logo=rust
+[Rust 1.88]: https://blog.rust-lang.org/2025/06/26/Rust-1.88.0/
+[License]: https://img.shields.io/github/license/vektrace/create2-rs
+[license]: https://github.com/vektrace/create2-rs/blob/main/LICENSE
+
 A Rust library for controlling iRobot Create 2 robots.
 
 ## Getting started
