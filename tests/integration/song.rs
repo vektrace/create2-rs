@@ -1,5 +1,5 @@
 use crate::common::MockPort;
-use create2::{Create, Duration, Note, Opcode, SongBank};
+use create2::{Create, Note, NoteDuration, Opcode, SongBank};
 
 #[test]
 fn song() {
@@ -9,8 +9,8 @@ fn song() {
         .song(
             SongBank::Song1,
             &[
-                Note::new(48, Duration::from_ticks(1)).unwrap(),
-                Note::rest(Duration::from_ticks(10)),
+                Note::new(48, NoteDuration::from_ticks(1)).unwrap(),
+                Note::rest(NoteDuration::from_ticks(10)),
             ],
         )
         .unwrap();

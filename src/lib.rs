@@ -54,7 +54,7 @@ pub use motor::{MainBrushDirection, SideBrushDirection};
 pub use opcode::Opcode;
 pub use schedule::{Day, Schedule, ScheduleIter, Time, WeeklyTime};
 pub use serial::BaudRate;
-pub use song::{Duration, Note, NoteName, SongBank};
+pub use song::{Note, NoteDuration, NoteName, SongBank};
 use std::{
     io::{Read, Write},
     time,

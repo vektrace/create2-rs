@@ -46,7 +46,7 @@ pub struct Note {
     number: u8,
     name: NoteName,
     frequency: f32,
-    duration: Duration,
+    duration: NoteDuration,
 }
 
 impl Note {
@@ -54,7 +54,7 @@ impl Note {
     ///
     /// Returns [`None`] if the note is outside of the valid range of 31-107.
     #[must_use]
-    pub fn new(midi_number: u8, duration: Duration) -> Option<Self> {
+    pub fn new(midi_number: u8, duration: NoteDuration) -> Option<Self> {
         const NAMES: [NoteName; 12] = [
             NoteName::C,
             NoteName::CSharp,
@@ -87,7 +87,7 @@ impl Note {
 
     /// Creates a new rest [`Note`] (silent).
     #[must_use]
-    pub fn rest(duration: Duration) -> Self {
+    pub fn rest(duration: NoteDuration) -> Self {
         Self {
             number: 0,
             name: NoteName::Rest,
@@ -116,17 +116,17 @@ impl Note {
 
     /// Get how long this note should be played for.
     #[must_use]
-    pub fn duration(&self) -> Duration {
+    pub fn duration(&self) -> NoteDuration {
         self.duration
     }
 }
 
 /// A musical note's duration in units of 1/64th of a second.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Duration(u8);
+pub struct NoteDuration(u8);
 
-impl Duration {
-    /// Construct a new [`Duration`] from ticks.
+impl NoteDuration {
+    /// Construct a new [`NoteDuration`] from ticks.
     #[must_use]
     pub fn from_ticks(ticks: u8) -> Self {
         Self(ticks)
@@ -183,14 +183,14 @@ mod tests {
 
     #[test]
     fn invalid_notes() {
-        assert!(Note::new(31, Duration::from_ticks(1)).is_some());
-        assert!(Note::new(30, Duration::from_ticks(1)).is_none());
-        assert!(Note::new(108, Duration::from_ticks(1)).is_none());
+        assert!(Note::new(31, NoteDuration::from_ticks(1)).is_some());
+        assert!(Note::new(30, NoteDuration::from_ticks(1)).is_none());
+        assert!(Note::new(108, NoteDuration::from_ticks(1)).is_none());
     }
 
     #[test]
     fn valid_note() {
-        let note = Note::new(62, Duration::from_ticks(1)).unwrap();
+        let note = Note::new(62, NoteDuration::from_ticks(1)).unwrap();
         assert_eq!(note.frequency, 293.66);
         assert_eq!(note.name, NoteName::D);
     }
