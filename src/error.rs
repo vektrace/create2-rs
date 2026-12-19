@@ -2,7 +2,7 @@ use crate::sensor::SensorPacket;
 use std::{io, time::Duration};
 use thiserror::Error;
 
-/// A `Result` alias with [`Error`] as the error type.
+/// A `Result` alias with [`enum@Error`] as the error type.
 pub type Result<T> = std::result::Result<T, Error>;
 
 /// Errors that can occur when sending commands, receiving sensor data or passing invalid values.
